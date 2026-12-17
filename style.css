@@ -1,59 +1,79 @@
-/* Couleurs */
-:root {
-  --fond: #eef2f7;
-  --carte: #ffffff;
-  --texte: #1c2438;
-  --bleu: #1f3a93;
-  --orange: #e8701a; /* clin d'œil au basket */
-}
 
-* {
-  box-sizing: border-box;
-}
+<script>
+(function(){
+  var KEY="page-david-v1";
+  var nodes=Array.prototype.slice.call(document.querySelectorAll(".hero h1,.hero p,section h2,#apropos p,.timeline div,.cols h3,.cols li,#contact p"));
+  var btn=document.getElementById("toggle-edit");
+  var reset=document.getElementById("reset-edit");
+  var photo=document.getElementById("photo");
+  var mail=document.getElementById("mail");
+  var gh=document.getElementById("gh");
+  var mailIn=document.getElementById("mail-input");
+  var ghIn=document.getElementById("gh-input");
+  var fileIn=document.getElementById("photo-file");
+  var photoData=null, timer=null, armed=false;
 
-body {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 32px 20px;
-  background: var(--fond);
-  color: var(--texte);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
-}
+  function setMail(v){ if(v){ mail.href="mailto:"+v; mail.textContent=v; } }
+  function setGh(v){ if(/^https:\/\/[^\s]+$/.test(v)){ gh.href=v; gh.textContent=v.replace(/^https:\/\//,""); } }
+  function setPhoto(d){ if(d){ photo.src=d; photoData=d; } }
 
-h1 {
-  margin: 0 0 24px;
-  padding: 32px 24px;
-  background: var(--bleu);
-  color: white;
-  border-bottom: 8px solid var(--orange);
-  border-radius: 12px 12px 0 0;
-  line-height: 1.2;
-}
+  function save(){
+    var data={t:nodes.map(function(n){return n.textContent;}),p:photoData,m:mailIn.value.trim(),g:ghIn.value.trim()};
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+  }
+  function saveSoon(){ clearTimeout(timer); timer=setTimeout(save,300); }
 
-h1::first-letter {
-  text-transform: uppercase;
-}
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){
+      var d=JSON.parse(raw);
+      if(d.t && d.t.length===nodes.length){ nodes.forEach(function(n,i){ n.textContent=d.t[i]; }); }
+      setPhoto(d.p);
+      if(d.m){ mailIn.value=d.m; setMail(d.m); }
+      if(d.g){ ghIn.value=d.g; setGh(d.g); }
+    }
+  }catch(e){}
 
-p {
-  margin: 0 0 32px;
-  font-size: 1.1rem;
-}
+  nodes.forEach(function(n){
+    n.addEventListener("input",saveSoon);
+    n.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); } });
+  });
+  mailIn.addEventListener("input",function(){ setMail(mailIn.value.trim()); saveSoon(); });
+  ghIn.addEventListener("input",function(){ setGh(ghIn.value.trim()); saveSoon(); });
 
-h2 {
-  color: var(--bleu);
-  font-size: 1.3rem;
-}
+  fileIn.addEventListener("change",function(){
+    var f=fileIn.files&&fileIn.files[0];
+    if(!f){return;}
+    var r=new FileReader();
+    r.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var s=Math.min(im.width,im.height), c=document.createElement("canvas");
+        c.width=c.height=400;
+        c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);
+        setPhoto(c.toDataURL("image/jpeg",0.85));
+        saveSoon();
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(f);
+  });
 
-ul {
-  list-style: none;
-  padding: 0;
-}
+  btn.addEventListener("click",function(){
+    var on=!document.body.classList.contains("editing");
+    document.body.classList.toggle("editing",on);
+    nodes.forEach(function(n){ n.setAttribute("contenteditable",on?"true":"false"); });
+    btn.textContent=on?"Terminer":"Modifier la page";
+    reset.hidden=!on;
+    if(!on){ save(); }
+  });
 
-li {
-  margin-bottom: 10px;
-  padding: 12px 16px;
-  background: var(--carte);
-  border-left: 5px solid var(--orange);
-  border-radius: 6px;
-}
+  reset.addEventListener("click",function(){
+    if(!armed){ armed=true; reset.textContent="Confirmer ?"; setTimeout(function(){ armed=false; reset.textContent="Rétablir"; },4000); return; }
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>
