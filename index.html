@@ -1,17 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MA PREMIERE PAGE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>David – Étudiant en informatique</title>
+<meta name="claude:search" content="Page personnelle d’un étudiant de première année en informatique. On y trouve une présentation, un parcours, une liste de compétences et de centres d’intérêt, et un lien de contact. Style sobre, bleu nuit et orange, avec une barre de navigation fixe. Aussi appelée portfolio ou CV en ligne.">
+<style>
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#1b2a41; --muted:#4d5d75;
+  --accent:#2457d6; --court:#c2410c; --line:#d3dbe6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101826; --surface:#172236; --ink:#e8edf5; --muted:#a3b1c6;
+    --accent:#7aa2ff; --court:#fb923c; --line:#2a3a54;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101826; --surface:#172236; --ink:#e8edf5; --muted:#a3b1c6;
+  --accent:#7aa2ff; --court:#fb923c; --line:#2a3a54;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Space Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.65}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--court);outline-offset:3px;border-radius:4px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;
+  background:var(--surface);border-bottom:2px solid var(--line)}
+nav{max-width:860px;margin:0 auto;padding:.75rem 1.25rem;display:flex;
+  align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.logo{font-weight:700;color:var(--ink);text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
+nav ul a{color:var(--muted);text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+
+main{max-width:860px;margin:0 auto;padding:0 1.25rem 4rem}
+
+.hero{display:grid;grid-template-columns:200px 1fr;gap:2.5rem;align-items:center;padding:3.5rem 0 2.5rem}
+.hero img{width:200px;height:200px;border-radius:50%;border:4px solid var(--court);background:var(--surface);display:block}
+.hero h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;margin:0 0 .5rem;letter-spacing:-.02em}
+.hero p{margin:0;font-size:1.25rem;color:var(--muted)}
+
+section{padding:2.25rem 0;border-top:2px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 1rem}
+section p{max-width:65ch;margin:0 0 .9rem}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:3px solid var(--court)}
+.timeline li{margin-bottom:1.4rem}
+.timeline .when{font-weight:700;color:var(--court)}
+.timeline .what{font-weight:600}
+.timeline .where{color:var(--muted)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+h3{font-size:1.1rem;margin:0 0 .5rem}
+.cols ul{margin:0;padding-left:1.2rem}
+.cols li{margin-bottom:.3rem}
+
+.contact-links{list-style:none;margin:0;padding:0}
+.contact-links li{margin-bottom:.5rem}
+
+footer{text-align:center;color:var(--muted);padding:1.5rem;border-top:2px solid var(--line);font-size:.95rem}
+
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:1.25rem;padding-top:2rem}
+  .cols{grid-template-columns:1fr}
+}
+.tools{display:flex;gap:.5rem}
+.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.35rem .8rem;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--court);outline-offset:3px}
+body.editing #toggle-edit{background:var(--court);border-color:var(--court);color:#fff}
+[hidden]{display:none!important}
+body.editing [contenteditable="true"]{outline:2px dashed var(--court);outline-offset:3px;border-radius:2px}
+.panel{display:none;margin-top:1.5rem;padding:1rem 1.25rem;background:var(--surface);border:2px solid var(--court);border-radius:10px}
+body.editing .panel{display:block}
+.panel h3{margin-top:0}
+.panel label{display:block;margin:.6rem 0 .2rem;font-weight:600}
+.panel input[type="text"],.panel input[type="email"],.panel input[type="url"]{width:100%;max-width:420px;font:inherit;padding:.4rem .6rem;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px}
+.panel .hint{color:var(--muted);font-size:.95rem;margin:0 0 .5rem}
+</style>
 </head>
 <body>
-    <h1>ENTREZ DANS MON HISTOIRE</h1>
-    <p>je m'appelle David.je suis étudiant en première année d'informatique à l'université polytechnique ISPA.</p>
-    <h2> MES CENTRES D'INTERET</h2>
+
+<header>
+  <nav aria-label="Navigation principale">
+    <a class="logo" href="#accueil">David</a>
     <ul>
-    <li> basket </li>
-    <li> hacking éthique </li>
-    <li> la lecture </li>
-</body>
-</html>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <button type="button" class="btn" id="toggle-edit">Modifier la page</button>
+      <button type="button" class="btn" id="reset-edit" hidden>Rétablir</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="accueil">
+    <img id="photo"
+      src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23dbe4f0'/%3E%3Ccircle cx='100' cy='78' r='36' fill='%238fa3bf'/%3E%3Cpath d='M30 200c0-44 31-70 70-70s70 26 70 70z' fill='%238fa3bf'/%3E%3C/svg%3E"
+      alt="Portrait de David, étudiant en informatique (image provisoire à remplacer par ta photo)"
+      width="200" height="200">
+    <div>
+      <h1>David</h1>
+      <p>Étudiant en première année d’informatique</p>
+    </div>
+  </div>
+
+  <section id="apropos">
+    <h2>À propos de moi</h2>
+    <p>Je m’appelle David et je suis en première année d’informatique à l’université polytechnique ISPA. J’ai choisi cette filière parce que j’aime comprendre comment les choses fonctionnent, et surtout comment on peut les protéger.</p>
+    <p>Je m’intéresse beaucoup au hacking éthique : trouver les failles d’un système pour aider à les corriger. En parallèle, j’apprends à programmer en Python, un pas après l’autre.</p>
+    <p>En dehors des cours, je joue au basket et je lis dès que j’ai un moment. Mon objectif : devenir un ingénieur compétent et curieux, capable de construire des systèmes fiables.</p>
+  </section>
+
+  <section id="parcours">
+    <h2>Parcours</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">2026 – aujourd’hui</div>
+        <div class="what">Licence 1 Informatique</div>
+        <div class="where">Université polytechnique ISPA</div>
+      </li>
+      <li>
+        <div class="when">20XX – 2026</div>
+        <div class="what">Baccalauréat (série à compléter)</div>
+        <div class="where">Nom de ton lycée</div>
+      </li>
+      <li>
+        <div class="when">Optionnel</div>
+        <div class="what">Projet, stage ou engagement associatif</div>
+        <div class="where">À compléter si tu en as</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="competences">
+    <h2>Compétences et centres d’intérêt</h2>
+    <div class="cols">
+      <div>
+        <h3>Compétences</h3>
+        <ul>
+          <li>Python (bases : variables, boucles, fonctions)</li>
+          <li>HTML et CSS</li>
+          <li>Notions de cybersécurité</li>
+          <li>Travail en équipe</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Centres d’intérêt</h3>
+        <ul>
+          <li>Hacking éthique</li>
+          <li>Basket</li>
+          <li>Lecture</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Une question, un projet, une idée à partager ? Écris-moi.</p>
+    <ul class="contact-links">
+      <li>E-mail : <a id="mail" href="mailto:ton.adresse@exemple.com">ton.adresse@exemple.com</a></li>
+      <li>GitHub : <a id="gh" href="https://github.com/ton-pseudo" target="_blank" rel="noopener">github.com/ton-pseudo</a></li>
+    </ul>
+  </section>
+  <div class="panel" id="edit-panel">
+    <h3>Mode modification</h3>
+    <p class="hint">Clique sur n’importe quel texte en pointillés pour le modifier. Tes changements sont enregistrés automatiquement dans ce navigateur.</p>
+    <label for="photo-file">Ta photo</label>
+    <input type="file" id="photo-file" accept="image/*">
+    <label for="mail-input">Ton e-mail</label>
+    <input type="email" id="mail-input" placeholder="prenom.nom@exemple.com">
+    <label for="gh-input">Ton lien GitHub</label>
+    <input type="url" id="gh-input" placeholder="https://github.com/ton-pseudo">
+  </div>
+</main>
